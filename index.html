@@ -3478,6 +3478,175 @@ html[data-theme="dark"] .cx-tr img { height: 26px; opacity: 1; }
 .s6-i.cx-hit > .s6-c { animation: cxHit 1.6s ease-out; }
 @keyframes cxHit { 0% { box-shadow: 0 0 0 0 rgb(37 99 235 / .55); } 100% { box-shadow: 0 0 0 18px rgb(37 99 235 / 0); } }
 @media (prefers-reduced-motion: reduce) { .s6-i.cx-hit > .s6-c { animation: none; outline: 2px solid var(--blue); } }
+
+/* v119 utility bar above the header, same width as the header row */
+.ubar { position: relative; z-index: 51; background: #081127; color: #a9b8d6; border-bottom: 1px solid rgb(255 255 255 / .07); font-size: 12.5px; }
+.ubar::after { content: ""; position: absolute; inset: auto 0 -1px; height: 1px; background: linear-gradient(90deg, transparent, rgb(96 165 250 / .35), rgb(118 185 0 / .35), transparent); }
+.ubar-in { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 36px; }
+.ub-l { display: flex; align-items: center; gap: 12px; margin: 0; min-width: 0; white-space: nowrap; }
+.ub-ok { display: inline-flex; align-items: center; gap: 7px; color: #a3e635; font-weight: 500; }
+.ub-ok i { width: 7px; height: 7px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 0 0 rgb(34 197 94 / .6); animation: ub-pulse 2s infinite; }
+@keyframes ub-pulse { 70% { box-shadow: 0 0 0 6px rgb(34 197 94 / 0); } 100% { box-shadow: 0 0 0 0 rgb(34 197 94 / 0); } }
+.ub-sep { width: 1px; height: 14px; background: rgb(255 255 255 / .14); }
+.ub-loc { display: inline-flex; align-items: center; gap: 6px; } .ub-loc svg { width: 14px; height: 14px; color: #60a5fa; }
+.ub-loc b { color: #fff; font-weight: 600; font-variant-numeric: tabular-nums; } .ub-loc small { font-family: var(--font-mono, ui-monospace, monospace); font-size: 10.5px; letter-spacing: .08em; color: #64748b; }
+.ub-cert { color: #c6ef7d; }
+.ub-r { display: flex; align-items: center; gap: 4px; white-space: nowrap; flex: none; }
+.ub-r a, .ub-share { display: inline-flex; align-items: center; gap: 7px; padding: 4px 9px; border-radius: 999px; border: 0; background: transparent; color: #cbd5e1; font: inherit; cursor: pointer; transition: background .2s, color .2s; }
+.ub-r a:hover, .ub-share:hover, .ub-r a:focus-visible, .ub-share:focus-visible { background: rgb(255 255 255 / .07); color: #fff; }
+.ub-ic { display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 5px; background: #fff; overflow: hidden; flex: none; }
+.ub-ic img { width: 80%; height: auto; display: block; }
+.ub-li { background: #0a66c2; } .ub-li svg { width: 64%; height: 64%; fill: #fff; }
+.ub-sh { background: linear-gradient(135deg, #7c8cff, #4f7cff); } .ub-sh svg { width: 66%; height: 66%; color: #fff; }
+@media (max-width: 900px) { .ub-x { display: none; } .ub-r .ub-t { display: none; } .ub-r a, .ub-share { padding: 4px; } .ub-ic { width: 20px; height: 20px; } }
+@media (max-width: 720px) { .ubar-in { min-height: 34px; gap: 10px; } .ub-r .ub-t { display: none; } .ub-r a, .ub-share { padding: 4px; } .ub-ic { width: 20px; height: 20px; } }
+@media (max-width: 400px) { .ub-ok { font-size: 0; gap: 0; } .ub-ok i { font-size: 12px; } .ub-l { gap: 9px; } }
+@media (prefers-reduced-motion: reduce) { .ub-ok i { animation: none; } }
+
+/* v120 site footer: Signature close (motto, verified links, clocks, header-style menu, wordmark) */
+@keyframes pf-pulse{ 50% { box-shadow: 0 0 0 6px rgb(34 197 94 / 0); } }
+@keyframes pf-shPulse{ 40% { transform: scale(1.18) rotate(-10deg); } }
+.pf{ --fd: "Bricolage Grotesque", "Inter", -apple-system, "Segoe UI", Arial, sans-serif; --fm: "DM Mono", ui-monospace, Menlo, Consolas, monospace; --fb: "Inter", -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --bg: #eef2f9; --pg: #f8fafc; --card: #fff; --ink: #0f172a; --ink2: #475569; --ink3: #64748b; --line: #e2e8f0; --blue: #2563eb; --nv: #76b900; --glass: rgb(255 255 255 / .72); }
+html[data-theme="dark"] .pf{ --bg: #050913; --pg: #0b1220; --card: #111a2e; --ink: #e2e8f0; --ink2: #a7b4c9; --ink3: #8090a8; --line: #1e2a42; --blue: #60a5fa; --nv: #a3e635; --glass: rgb(17 26 46 / .7); }
+.pf .ic{ width: 18px; height: 18px; flex: none; }
+.pf .ok{ display: inline-flex; align-items: center; gap: 7px; }
+.pf .ok i{ width: 7px; height: 7px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 0 3px rgb(34 197 94 / .2); animation: pf-pulse 2s ease-in-out infinite; }
+.pf .up{ display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; color: #fff; background: var(--blue); }
+.pf .tiles .ic{ grid-row: 1 / 3; width: 24px; height: auto; }
+@media (prefers-reduced-motion: reduce){.pf .ok i{ animation: none; }}
+html[data-theme="dark"] .pf .tr img{ filter: grayscale(1) invert(1) brightness(1.6); }
+.pf .sh .ok{ color: #a3e635; }
+.pf .tl .ic{ width: 15px; height: 15px; }
+html[data-theme="dark"] .pf .tb2{ color: #bef264; }
+html[data-theme="dark"] .pf .tb2.tp{ color: #e9d5ff; }
+.pf .dock a .ic{ width: 21px; height: 21px; }
+.pf .facts .ic{ width: 38px; height: 38px; padding: 9px; border-radius: 11px; color: var(--blue); background: rgb(37 99 235 / .1); }
+.pf .gl .ok{ font-size: 12.5px; color: #bef264; }
+.pf .f16{ container-type: inline-size; position: relative; overflow: hidden; margin: 50px -14px -14px; padding: 34px 28px 0; color: #cbd5e1; background: radial-gradient(60% 80% at 0% 0%, rgb(37 99 235 / .28), transparent 60%), radial-gradient(50% 70% at 100% 100%, rgb(118 185 0 / .16), transparent 60%), #060b18; }
+.pf .f16-top{ display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; padding-bottom: 26px; border-bottom: 1px solid rgb(255 255 255 / .08); }
+.pf .f16 .mt{ margin: 0; font-family: var(--fd); font-weight: 800; font-size: clamp(30px, 5.2cqi, 60px); line-height: 1.02; letter-spacing: -.03em; color: #fff; }
+.pf .f16 .mt .g{ background: linear-gradient(90deg, #60a5fa, #22d3ee, #a3e635); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.pf .f16 .up{ flex: none; background: #a3e635; color: #07112a; width: 44px; height: 44px; }
+.pf .f16-cols{ display: grid; grid-template-columns: 2fr 1fr .8fr; gap: 26px; padding: 28px 0 8px; }
+.pf .f16 h5{ margin: 0 0 12px; font-size: 11.5px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #fff; }
+.pf .f16-cols > div > a:not(.brand){ display: flex; align-items: center; gap: 9px; padding: 5px 0; font-size: 14px; color: #a9b8d6; }
+.pf .f16-cols > div > a:not(.brand):hover{ color: #fff; }
+.pf .f16-cols .ic{ width: 16px; height: 16px; }
+.pf .f16 .a p{ margin: 12px 0; font-size: 13.5px; line-height: 1.55; color: #a9b8d6; max-width: 34ch; }
+.pf .f16 .ok{ font-size: 12.5px; color: #a3e635; }
+.pf .f16 .ck .clock{ display: block; font-family: var(--fd); font-size: 34px; line-height: 1; color: #fff; }
+.pf .f16 .ck small{ display: block; margin-top: 6px; font-family: var(--fm); font-size: 10.5px; letter-spacing: .12em; color: #64748b; }
+.pf .f16-word{ margin-top: 18px; font-family: var(--fd); font-weight: 800; font-size: 11.6cqi; line-height: .85; letter-spacing: -.04em; white-space: nowrap; text-align: center; color: transparent; background: linear-gradient(90deg, #2563eb, #22d3ee, #a3e635); -webkit-background-clip: text; background-clip: text; -webkit-mask-image: linear-gradient(#000 35%, transparent); mask-image: linear-gradient(#000 35%, transparent); opacity: .9; }
+.pf .f16-bot{ display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 18px; padding: 14px 0 16px; border-top: 1px solid rgb(255 255 255 / .08); font-size: 12.5px; color: #64748b; }
+.pf .f16-bot a:hover{ color: #fff; }
+@media (max-width: 1000px){.pf .f16-cols{ grid-template-columns: 1fr 1fr; }
+.pf .f16-cols .a{ grid-column: 1 / -1; }}
+@media (max-width: 600px){.pf .f16{ margin: 40px -10px -10px; padding: 26px 16px 0; }
+.pf .f16-cols{ grid-template-columns: 1fr 1fr; gap: 22px 16px; }
+.pf .f16 .up{ width: 38px; height: 38px; }}
+.pf .f16-nav{ display: flex; align-items: center; gap: 18px 28px; flex-wrap: wrap; padding: 18px 0; margin-top: 18px; border-top: 1px solid rgb(255 255 255 / .08); border-bottom: 1px solid rgb(255 255 255 / .08); }
+.pf .f16-nav nav{ display: flex; flex-wrap: wrap; gap: 4px 22px; margin: 0 auto 0 8px; }
+.pf .f16-nav nav a{ font-size: 15px; font-weight: 500; color: #cbd5e1; padding: 4px 0; }
+.pf .f16-nav nav a:hover{ color: #fff; }
+.pf .f16-nav .so{ display: flex; gap: 8px; margin-left: auto; }
+.pf .f16-nav .so a{ display: grid; place-items: center; width: 42px; height: 42px; border-radius: 12px; background: rgb(255 255 255 / .06); border: 1px solid rgb(255 255 255 / .12); transition: transform .2s, border-color .2s; }
+.pf .f16-nav .so a:hover{ transform: translateY(-2px); border-color: rgb(255 255 255 / .3); }
+@media (max-width: 1000px){.pf .f16-nav nav{ order: 3; flex-basis: 100%; margin: 0; }}
+@media (max-width: 600px){.pf .f16-nav nav{ gap: 2px 16px; }
+.pf .f16-nav nav a{ font-size: 14px; }
+.pf .f16-nav .so a{ width: 38px; height: 38px; }}
+.pf .f16-nav nav{ flex: 0 1 693px; justify-content: space-between; gap: 4px 12px; }
+.pf .f16-nav nav a{ font-size: 14px; }
+@media (max-width: 1419px){.pf .f16-nav nav{ flex-basis: 636px; }}
+@media (max-width: 1299px){.pf .f16-nav nav{ flex-basis: 597px; }
+.pf .f16-nav nav a{ font-size: 13.5px; }}
+@media (max-width: 1000px){.pf .f16-nav nav{ flex: 1 1 100%; justify-content: flex-start; gap: 4px 22px; }
+.pf .f16-nav nav a{ font-size: 14px; }}
+.pf .f16{ padding-inline: max(32px, calc((100% - 1200px) / 2 + 32px)); }
+@media (max-width: 720px){.pf .f16{ padding-inline: 16px; }}
+.pf .f16::before{ content: ""; position: absolute; inset: 0 0 auto; height: 3px; z-index: 1; background: linear-gradient(90deg, #e2231a, #2563eb 35%, #76b900); }
+.pf .lg-sh{ background: linear-gradient(135deg, #7c8cff, #4f7cff); box-shadow: none; color: #fff; }
+.pf .lg-sh .ic{ width: 66%; height: 66%; stroke: #fff; }
+.pf .f16-nav .so a.sh:hover .lg-sh .ic{ animation: pf-shPulse .6s ease; }
+.pf .lg.lg-sh{ background: linear-gradient(135deg, #7c8cff, #4f7cff); box-shadow: none; }
+.pf .lg.lg-sh .ic{ width: 66%; height: 66%; color: #fff; stroke: #fff; }
+@media (min-width: 1001px){.pf .f16-nav{ flex-wrap: nowrap; column-gap: 14px; }
+.pf .f16-nav .so{ gap: 6px; }
+.pf .f16-nav .so a{ width: 36px; height: 36px; border-radius: 10px; }}
+.pf .f16 .tz{ list-style: none; margin: 16px 0 0; padding: 12px 0 0; border-top: 1px solid rgb(255 255 255 / .08); display: grid; gap: 8px; }
+.pf .f16 .tz li{ display: grid; grid-template-columns: 52px auto 1fr; align-items: baseline; gap: 8px; }
+.pf .f16 .tz span{ font-size: 12.5px; color: #a9b8d6; }
+.pf .f16 .tz b{ font-family: var(--fd); font-size: 17px; font-weight: 700; color: #fff; font-variant-numeric: tabular-nums; }
+.pf .f16 .tz small{ margin: 0; font-family: var(--fm); font-size: 10.5px; letter-spacing: .08em; color: #64748b; }
+.pf .f16-nav nav.f16-menu{ flex: none; display: block; margin: 0 auto 0 8px; gap: 0; justify-content: initial; }
+.pf .f16-menu ul{ display: flex; gap: 2px; margin: 0; padding: 4px; list-style: none; border: 1px solid rgb(255 255 255 / .1); border-radius: 999px; background: rgb(17 28 51 / .75); box-shadow: 0 8px 24px -14px rgb(0 0 0 / .6); }
+.pf .f16-nav nav.f16-menu a{ display: inline-flex; align-items: center; gap: 6px; padding: 8px 11px; border-radius: 999px; font-size: 14px; font-weight: 500; line-height: 1.6; color: #c7d2fe; white-space: nowrap; transition: color .2s, background .2s; }
+.pf .f16-nav nav.f16-menu a:hover,.pf .f16-nav nav.f16-menu a:focus-visible{ color: #93c5fd; background: rgb(96 165 250 / .08); }
+.pf .f16-menu .mm-ti{ width: 15px; height: 15px; flex: none; opacity: .8; transition: transform .35s cubic-bezier(.2,.8,.2,1.4), opacity .2s; }
+.pf .f16-menu a:hover .mm-ti{ opacity: 1; transform: translateY(-2px) rotate(-8deg) scale(1.12); }
+.pf .f16-menu a > span{ position: relative; }
+.pf .f16-menu a > span::after{ content: ""; position: absolute; left: 0; right: 0; bottom: -3px; height: 2px; border-radius: 2px; background: linear-gradient(90deg, #60a5fa, #76b900); transform: scaleX(0); transform-origin: left; transition: transform .3s cubic-bezier(.2,.7,.2,1); }
+.pf .f16-menu a:hover > span::after{ transform: scaleX(1); }
+@media (max-width: 1419px){.pf .f16-nav nav.f16-menu a{ padding-inline: 8px; gap: 5px; font-size: 13.5px; }}
+@media (max-width: 1299px){.pf .f16-nav nav.f16-menu a{ padding-inline: 7px; gap: 4px; font-size: 13px; }
+.pf .f16-menu .mm-ti{ width: 14px; height: 14px; }}
+@media (max-width: 1090px) and (min-width: 1001px){.pf .f16-menu .mm-ti{ display: none; }}
+@media (max-width: 1000px){.pf .f16-nav nav.f16-menu{ flex: 1 1 100%; margin: 0; }
+.pf .f16-menu ul{ flex-wrap: wrap; border-radius: 18px; }
+.pf .f16-nav nav.f16-menu a{ font-size: 14px; padding: 8px 11px; gap: 6px; }
+.pf .f16-menu .mm-ti{ width: 15px; height: 15px; }}
+@media (max-width: 600px){.pf .f16-menu ul{ display: grid; grid-template-columns: 1fr 1fr; }}
+@media (prefers-reduced-motion: reduce){.pf .f16-menu .mm-ti,.pf .f16-menu a > span::after{ transition: none; }}
+.pf .f16-menu a:hover .ico-x [pathLength]{animation: icDraw .7s cubic-bezier(.4,0,.2,1) both;}
+.pf .f16-menu a:hover .ico-x .d{animation: icDraw .7s cubic-bezier(.4,0,.2,1) both, icPulseFill .9s ease both;}
+.pf .f16-menu a:hover .ico-x .i-roof{animation: icDraw .6s both, icHop .7s .25s ease both;}
+.pf .f16-menu a:hover .ico-x .i-head{animation: icDraw .6s both, icNod .8s .2s ease both;}
+.pf .f16-menu a:hover .ico-x .i-medal{transform-origin: 50% 0; animation: icSwing 1s .1s ease both;}
+.pf .f16-menu a:hover .ico-x .i-l1{animation: icDraw .6s both, icLift .8s .2s ease both;}
+.pf .f16-menu a:hover .ico-x .i-handle{animation: icDraw .6s both, icLift .7s .15s ease both;}
+.pf .f16-menu a:hover .ico-x .i-tassel{transform-origin: 50% 0; animation: icSwing 1.1s .1s ease both;}
+.pf{ --font-display: var(--fd); --font-mono: var(--fm); --blue-soft: #60a5fa; --blue-strong: #1d4ed8; --ink-4: #75839a; --nvidia: #76b900; --nvidia-ink: #284600; --ink: #0d1b33; --card: #ffffff; --blue: #2563eb; }
+html[data-theme="dark"] .pf{ --blue-strong: #93c5fd; --ink-4: #7d8ba3; --nvidia: #8acb19; --nvidia-ink: #c6ef7d; --ink: #e8eefa; --card: #111c33; --blue: #60a5fa; }
+.pf .brand{ color: inherit; text-decoration: none; }
+.pf .rail-logo .brand-name{ display: none; }
+.pf .rail-logo .brand{ gap: 0; }
+.pf .mh .brand{ margin: 8px 0; }
+@media (max-width: 520px){.pf .mh .brand{ transform: none; }}
+.pf .dk-logo .brand-name{ display: none; }
+.pf .lg{ display: inline-grid; place-items: center; flex: none; width: 22px; height: 22px; border-radius: 6px; background: #fff; box-shadow: inset 0 0 0 1px rgb(15 23 42 / .1); overflow: hidden; vertical-align: middle; }
+.pf .lg img{ display: block; width: 80% !important; height: auto !important; max-width: none !important; border-radius: 0 !important; box-shadow: none !important; filter: none !important; margin: 0 !important; }
+.pf .lg-cr img{ width: 92% !important; }
+.pf .lg-li{ background: #0a66c2; box-shadow: none; }
+.pf .lg-li svg{ width: 64%; height: 64%; fill: #fff; }
+.pf .so a .lg,.pf .ib .lg{ width: 24px; height: 24px; }
+.pf .tiles .lg{ grid-row: 1 / 3; width: 32px; height: 32px; border-radius: 8px; }
+.pf .facts .lg{ width: 38px; height: 38px; border-radius: 11px; }
+.pf .bt .lg{ width: 20px; height: 20px; border-radius: 5px; }
+.pf .tb2 .lg{ width: 15px; height: 15px; border-radius: 4px; }
+.pf .lg-cr{ width: 36px; }
+.pf .so a .lg-cr{ width: 28px; }
+.pf .tiles .lg-cr{ width: 48px; }
+.pf .tb2 .lg-cr{ width: 26px; }
+.pf .facts .lg-cr{ width: 60px; }
+.pf .so a:has(.lg-cr){ width: 40px; }
+.pf .brand .brand-title b{ display: inline !important; font-size: inherit !important; font-family: inherit !important; margin: 0 !important; }
+.pf .brand .brand-title{ margin: 0; }
+.pf .lg{ flex: 0 0 auto !important; }
+.pf .pc-logo .brand-mark{ width: 32px; height: 32px; }
+.pf .brand-photo{ background: #fff; }
+.pf .brand-photo img{ transform: scale(.86) !important; transform-origin: 50% 100% !important; object-fit: cover; object-position: 50% 0; }
+.pf .brand .brand-photo img{ width: 100% !important; height: 100% !important; max-width: none !important; min-width: 0 !important; margin: 0 !important; padding: 0 !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; filter: none !important; object-fit: cover !important; object-position: 50% 0 !important; }
+.pf .brand .brand-mark{ flex: none; }
+.pf .f16{ --ink: #e8eefa; --ink-4: #8fa3c4; --card: #0b1430; --nvidia-ink: #c6ef7d; --blue-strong: #93c5fd; --blue: #60a5fa; }
+.pf { font-family: var(--fb); color: var(--ink); }
+.pf .f16 { margin: 0; border-radius: 0; }
+.pf button[data-share] { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+.pf .f16-cols > div > button[data-share] { display: flex; align-items: center; gap: 9px; padding: 5px 0; font-size: 14px; color: #a9b8d6; text-align: left; } .pf .f16-cols > div > button[data-share]:hover { color: #fff; }
+.pf .f16-nav .so button.sh { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 12px; background: rgb(255 255 255 / .06); border: 1px solid rgb(255 255 255 / .12); transition: transform .2s, border-color .2s; } .pf .f16-nav .so button.sh:hover { transform: translateY(-2px); border-color: rgb(255 255 255 / .3); }
+@media (min-width: 1001px) { .pf .f16-nav .so button.sh { width: 36px; height: 36px; border-radius: 10px; } }
+@media (max-width: 600px) { .pf .f16-nav .so button.sh { width: 38px; height: 38px; } }
+.pf .f16-nav .so button.sh:hover .lg-sh .ic { animation: pf-shPulse .6s ease; }
 </style>
 <script>document.documentElement.classList.add("js-brand");</script>
 </head>
@@ -3501,6 +3670,7 @@ html[data-theme="dark"] .cx-tr img { height: 26px; opacity: 1; }
 
 <a class="skip-link" href="#main">Skip to content</a>
 
+<div class="ubar" role="region" aria-label="Availability and verified profiles"><div class="wrap ubar-in"><p class="ub-l"><span class="ub-ok"><i aria-hidden="true"></i>Open to conversations</span><span class="ub-sep" aria-hidden="true"></span><span class="ub-loc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Singapore <b data-ub-clock>--:--</b> <small>SGT</small></span><span class="ub-sep ub-x" aria-hidden="true"></span><span class="ub-x ub-cert">6× NVIDIA certified</span></p><nav class="ub-r" aria-label="Verified profiles"><a href="https://www.linkedin.com/in/amitabhmca/" target="_blank" rel="noopener noreferrer"><span class="ub-ic ub-li"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45Z"/></svg></span><span class="ub-t">LinkedIn</span></a><a href="https://www.credential.net/profile/amitabhmca/wallet" target="_blank" rel="noopener noreferrer"><span class="ub-ic"><img src="images/logos/nvidia-eye.png" alt="" width="16" height="16"></span><span class="ub-t">NVIDIA wallet</span></a><a href="https://www.credly.com/users/amitabh-pandey" target="_blank" rel="noopener noreferrer"><span class="ub-ic"><img src="images/logos/credly-mark.png" alt="" width="16" height="16"></span><span class="ub-t">Credly</span></a><button type="button" class="ub-share" data-share aria-haspopup="menu" aria-expanded="false" aria-label="Share profile"><span class="ub-ic ub-sh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg></span><span class="ub-t">Share</span></button></nav></div></div>
 <header class="site-header">
     <div class="wrap header-row">
         <a href="#top" class="brand" aria-label="Amitabh Pandey — home">
@@ -4400,46 +4570,7 @@ html[data-theme="dark"] .cx-tr img { height: 26px; opacity: 1; }
     </section>
 </main>
 
-<footer class="site-footer fx-footer">
-    <div class="ff-glow" aria-hidden="true"></div>
-    <div class="wrap ff-grid">
-        <div class="ff-brand">
-            <a href="#top" class="ff-id">
-                <span class="ff-photo"><img src="images/amitabh-pandey.jpg" alt="" width="52" height="52" loading="lazy"></span>
-                <span><span class="ff-name">Amitabh <b>Pandey</b></span><span class="ff-sub">AI Factory | HPC Architect</span></span>
-            </a>
-            <p>Architecting, building and scaling AI factories and supercomputing platforms from Singapore.</p>
-            <span class="ff-status"><i></i>Open to conversations</span>
-        </div>
-        <nav class="ff-col" aria-label="Footer">
-            <span class="ff-h">Explore</span>
-            <ul>
-                <li><a href="#top">Home</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="#credentials">Certifications</a></li>
-                
-                <li><a href="#journey">Journey</a></li>
-                
-                <li><a href="#recognition">Recognition</a></li>
-                <li><a href="#education">Education</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
-        </nav>
-        <div class="ff-col">
-            <span class="ff-h">Connect</span>
-            <div class="ff-links">
-                <a class="ff-link ff-li" href="https://www.linkedin.com/in/amitabhmca/" target="_blank" rel="noreferrer"><span class="ff-ico"><svg class="icon"><use href="#i-linkedin"/></svg></span><span><b>LinkedIn</b><small>in/amitabhmca</small></span><svg class="icon ff-go"><use href="#i-arrow-ur"/></svg></a>
-                <a class="ff-link ff-nv" href="https://www.credential.net/profile/amitabhmca/wallet" target="_blank" rel="noreferrer"><span class="ff-ico ff-ico-nv"><img class="nv-tile" src="images/logos/nvidia-eye.png" alt="NVIDIA" width="363" height="240" loading="lazy" decoding="async"></span><span><b>NVIDIA wallet</b><small>Verified certifications</small></span><svg class="icon ff-go"><use href="#i-arrow-ur"/></svg></a>
-                <a class="ff-link ff-cr" href="https://www.credly.com/users/amitabh-pandey" target="_blank" rel="noreferrer"><span class="ff-ico ff-ico-credly"><img class="cr-tile" src="images/logos/credly-mark.png" alt="Credly" width="320" height="160" loading="lazy" decoding="async"></span><span><b>Credly wallet</b><small>Digital badges</small></span><svg class="icon ff-go"><use href="#i-arrow-ur"/></svg></a>
-                <button type="button" class="ff-link ff-sh" data-share aria-haspopup="menu" aria-expanded="false"><span class="ff-ico"><svg class="icon" aria-hidden="true"><use href="#i-share"/></svg></span><span><b>Share profile</b><small>Send this page to someone</small></span><svg class="icon ff-go" aria-hidden="true"><use href="#i-arrow-r"/></svg></button>
-            </div>
-        </div>
-    </div>
-    <div class="wrap ff-bottom">
-        <span>© <span class="ff-year">2026</span> Amitabh Pandey · Singapore</span>
-        <a href="#top" class="ff-top">Back to top <span class="ff-top-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg></span></a>
-    </div>
-</footer>
+<div class="pf"><footer class="f16" id="site-footer"><div class="f16-top"><p class="mt"><span>Architect by craft.</span> <span class="g">Leader by practice.</span></p><a class="up" href="#top" aria-label="Back to top"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a></div><div class="f16-cols"><div class="a"><a href="#top" class="brand" aria-label="Amitabh Pandey — home"><span class="brand-mark" aria-hidden="true"><span class="brand-flip"><span class="brand-photo"><img src="images/amitabh-pandey-logo.jpg" alt="" width="240" height="240" decoding="async"></span><span class="brand-photo brand-back"><img src="images/amitabh-pandey-logo.jpg" alt="" width="240" height="240" decoding="async"></span></span><span class="brand-dot"></span></span><span class="brand-name"><span class="brand-title">Amitabh <b>Pandey</b></span><span class="brand-sub"><span class="brand-type">AI Factory | HPC Architect</span></span></span></a><p>Architecting, building and scaling AI factories and supercomputing platforms from Singapore.</p><span class="ok"><i></i>Open to conversations</span></div><div><h5>Verify</h5><a href="https://www.linkedin.com/in/amitabhmca/" target="_blank" rel="noopener noreferrer"><span class="lg lg-li" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45Z"/></svg></span>LinkedIn</a><a href="https://www.credential.net/profile/amitabhmca/wallet" target="_blank" rel="noopener noreferrer"><span class="lg lg-nv" aria-hidden="true"><img src="images/logos/nvidia-eye.png" alt=""></span>NVIDIA wallet</a><a href="https://www.credly.com/users/amitabh-pandey" target="_blank" rel="noopener noreferrer"><span class="lg lg-cr" aria-hidden="true"><img src="images/logos/credly-mark.png" alt=""></span>Credly wallet</a><button type="button" data-share aria-haspopup="menu" aria-expanded="false"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>Share profile</button></div><div class="ck"><h5>Singapore</h5><b class="clock" data-clock2>--:--</b><small>SGT · UTC+8</small><ul class="tz" aria-label="Other time zones"><li><span>US</span><b data-tz="America/New_York" data-tzl="en-US">--:--</b><small></small></li><li><span>UK</span><b data-tz="Europe/London" data-tzl="en-GB">--:--</b><small></small></li><li><span>India</span><b data-tz="Asia/Kolkata" data-tzl="en-IN">--:--</b><small></small></li></ul></div></div><div class="f16-nav"><a href="#top" class="brand" aria-label="Amitabh Pandey — home"><span class="brand-mark" aria-hidden="true"><span class="brand-flip"><span class="brand-photo"><img src="images/amitabh-pandey-logo.jpg" alt="" width="240" height="240" decoding="async"></span><span class="brand-photo brand-back"><img src="images/amitabh-pandey-logo.jpg" alt="" width="240" height="240" decoding="async"></span></span><span class="brand-dot"></span></span><span class="brand-name"><span class="brand-title">Amitabh <b>Pandey</b></span><span class="brand-sub"><span class="brand-type">AI Factory | HPC Architect</span></span></span></a><nav class="f16-menu" aria-label="Footer"><ul><li><a href="#about"><svg class="mm-ti ico-x" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle pathLength="100" class="d i-head" cx="12" cy="8" r="3.8"/><path pathLength="100" class="d i-body" d="M4.5 20.5a7.5 7.5 0 0 1 15 0z"/></svg><span>About</span></a></li><li><a href="#accelerators"><svg class="mm-ti ico-x" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path pathLength="100" class="d i-l1" d="m12 3 9 5-9 5-9-5z"/><path pathLength="100" class="i-l2" d="m3 12 9 5 9-5"/><path pathLength="100" class="i-l3" d="m3 16 9 5 9-5"/></svg><span>Expertise</span></a></li><li><a href="#credentials"><svg class="mm-ti ico-x" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><g class="i-medal"><circle pathLength="100" class="d" cx="12" cy="9" r="6"/><path pathLength="100" class="i-star" d="m12 6.1.95 1.9 2.1.3-1.5 1.45.35 2.1L12 10.9l-1.9.95.35-2.1L8.95 8.3l2.1-.3z"/></g><path pathLength="100" class="i-rib" d="m9 14-1.5 7L12 19l4.5 2L15 14"/></svg><span>Certifications</span></a></li><li><a href="#journey"><svg class="mm-ti ico-x" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path pathLength="100" class="i-handle" d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7"/><rect pathLength="100" class="d i-case" x="3" y="7" width="18" height="13" rx="2.5"/><path pathLength="100" class="i-clasp" d="M3 12.5h18M11 12.5h2v2h-2z"/></svg><span>Experience</span></a></li><li><a href="#recognition"><svg class="mm-ti ico-x" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><g class="i-medal"><path pathLength="100" class="d" d="M8 4h8v5a4 4 0 0 1-8 0z"/><path pathLength="100" d="M8 6H5.5a2 2 0 0 0 2 4H8.3M16 6h2.5a2 2 0 0 1-2 4h-.8"/></g><path pathLength="100" class="i-rib" d="M12 13v3.5M8.5 20h7M9.5 16.5h5V20h-5z"/></svg><span>Recognition</span></a></li><li><a href="#education"><svg class="mm-ti ico-x" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path pathLength="100" class="d i-board" d="m2 9 10-5 10 5-10 5z"/><path pathLength="100" class="i-crown" d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/><g class="i-tassel"><path pathLength="100" d="M22 9v5.5"/><circle pathLength="100" class="d" cx="22" cy="15.5" r="1"/></g></svg><span>Education</span></a></li></ul></nav><div class="so"><a href="https://www.linkedin.com/in/amitabhmca/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><span class="lg lg-li" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45Z"/></svg></span></a><a href="https://www.credential.net/profile/amitabhmca/wallet" target="_blank" rel="noopener noreferrer" aria-label="NVIDIA wallet"><span class="lg lg-nv" aria-hidden="true"><img src="images/logos/nvidia-eye.png" alt=""></span></a><a href="https://www.credly.com/users/amitabh-pandey" target="_blank" rel="noopener noreferrer" aria-label="Credly"><span class="lg lg-cr" aria-hidden="true"><img src="images/logos/credly-mark.png" alt=""></span></a><button type="button" class="sh" data-share aria-haspopup="menu" aria-expanded="false" aria-label="Share profile"><span class="lg lg-sh" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg></span></button></div></div><div class="f16-word" aria-hidden="true">AMITABH PANDEY</div><div class="f16-bot"><span>© 2026 Amitabh Pandey. All rights reserved.</span><span>AI Factory | HPC Architect · Singapore</span><a href="#top">Back to top ↑</a></div></footer></div>
 <a href="#top" class="to-top" aria-label="Back to top"><svg class="ring" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22"/><circle class="ring-fill" cx="24" cy="24" r="22" pathLength="100"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg></a>
 
 <script>
@@ -5072,5 +5203,15 @@ const els=[document.querySelector('.hr-rib'),...document.querySelectorAll('.hs-p
   });
 })();
 </script>
+<script>/* v119 utility bar */(() => { const c = document.querySelector('[data-ub-clock]'); const t = () => { try { c.textContent = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'Asia/Singapore' }).format(new Date()); } catch (e) {} }; if (c) { t(); setInterval(t, 30000); }
+ })();</script>
+<script>/* v120 site footer clocks + logo sizing */(() => {
+ const fmt = (z) => new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: z }).format(new Date());
+ const tick = () => { try { document.querySelectorAll('.pf [data-clock2]').forEach((c) => { c.textContent = fmt('Asia/Singapore'); });
+   document.querySelectorAll('.pf [data-tz]').forEach((b) => { const z = b.dataset.tz; b.textContent = fmt(z); const p = new Intl.DateTimeFormat(b.dataset.tzl || 'en-US', { timeZone: z, timeZoneName: 'short' }).formatToParts(new Date()).find((x) => x.type === 'timeZoneName'); if (p && b.nextElementSibling) b.nextElementSibling.textContent = p.value; }); } catch (e) {} };
+ tick(); setInterval(tick, 30000);
+ const fit = () => document.querySelectorAll('.pf .brand').forEach((b) => { const t = b.querySelector('.brand-title'), su = b.querySelector('.brand-sub'); if (!t || !su || !t.offsetParent) return; const w = (el) => { const r = document.createRange(); r.selectNodeContents(el); return r.getBoundingClientRect().width; }; t.style.fontSize = ''; const base = parseFloat(getComputedStyle(t).fontSize), tw = w(t), sw = w(su); if (tw > 0 && sw > 0) t.style.fontSize = (base * sw / tw).toFixed(2) + 'px'; });
+ fit(); addEventListener('resize', () => requestAnimationFrame(fit)); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+})();</script>
 </body>
 </html>
