@@ -3479,6 +3479,136 @@ html[data-theme="dark"] .cx-tr img { height: 26px; opacity: 1; }
 @keyframes cxHit { 0% { box-shadow: 0 0 0 0 rgb(37 99 235 / .55); } 100% { box-shadow: 0 0 0 18px rgb(37 99 235 / 0); } }
 @media (prefers-reduced-motion: reduce) { .s6-i.cx-hit > .s6-c { animation: none; outline: 2px solid var(--blue); } }
 
+/* v108 Logo photo: keep the whole head in frame (no crop at the top) */
+.brand-photo { background: #fff; }
+.brand-photo img { transform: scale(.86) !important; transform-origin: 50% 100% !important; object-fit: cover; object-position: 50% 0; }
+.ff-photo img { object-fit: cover; object-position: 50% 0; transform: scale(.86); transform-origin: 50% 100%; background: #fff; }
+.ff-photo { overflow: hidden; }
+
+/* v110 stats band: title row, same style as Signature achievements */
+.hr-rib > .rib-h { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; gap: 10px; margin: 0; padding: 14px 22px 0; border: 0 !important; font-family: var(--font-mono); font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: #94a3b8; }
+.hr-rib > .rib-h > span:first-child { color: #fff; }
+.hr-rib > .rib-h .rib-t { display: inline-flex; align-items: center; gap: 6px; color: #a3e635; }
+.hr-rib > .rib-h .rib-t::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #a3e635; box-shadow: 0 0 8px #a3e635; }
+
+.hr-rib > .rib-h + div { border-left: 0; }
+@media (max-width: 760px) { .hr-rib > div:nth-child(3) { border-left: 1px solid rgb(255 255 255 / .09); border-top: 0; } .hr-rib > div:nth-of-type(3) { border-left: 0; } .hr-rib > div:nth-of-type(n+3) { border-top: 1px solid rgb(255 255 255 / .09); } }
+@media (max-width: 420px) { .hr-rib > .rib-h { padding: 12px 14px 0; font-size: 10px; letter-spacing: .12em; } .hr-rib > .rib-h .rib-t { display: none; } }
+
+/* v111 hero roles strip: title row */
+.hero-id > .hero-roles::before { content: "How I work"; grid-column: 1 / -1; grid-row: 1; display: flex; align-items: center; gap: 8px; padding: 12px 24px 0; font-family: var(--font-mono); font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: #fff; }
+.hero-id > .hero-roles > .hro { border-top: 0; }
+@media (max-width: 760px) { .hero-id > .hero-roles::before { padding: 12px clamp(16px, 4.6vw, 24px) 2px; font-size: 10.5px; } .hero-id .hro:first-of-type { border-top: 0; } }
+
+/* v112 hero kicker: align with the card content and use the 14px rhythm */
+.hero .hero-grid > .rise:first-child > .kicker { padding-left: 0; margin-bottom: 0; }
+.hero .hero-grid > .rise:first-child > .kicker .pulse { margin-left: 4px; }
+.hero .hero-grid > .rise:first-child > .hero-id { margin-top: 14px !important; }
+
+
+/* v113 hero stack: one soft shadow and an even 10px gap between the dark blocks */
+.hero .hero-grid > .rise:first-child > .hero-id, .hero .hr-rib, .hero .sg-x { box-shadow: 0 0 0 1px rgb(255 255 255 / .06), 0 10px 24px -18px rgb(7 17 42 / .55) !important; }
+html body .hero .hero-grid > .rise:first-child > .hero-term { margin-top: 10px !important; }
+html body .hero .hero-term > .sg-x { margin-top: 10px !important; }
+html body .hero .hero-term > .hr-ps { margin-top: 10px !important; }
+
+/* v114 NSCC block: even spacing — 28px top/bottom, 14px between heading and cards */
+html body .nscc-x { padding-bottom: 28px !important; }
+html body .nscc-x > .nx-intro { padding-top: 12px !important; }
+html body .nscc-x > .nx-head { margin-bottom: 0 !important; }
+html body .nscc-x > .hx-stage { margin-top: 14px !important; }
+@media (max-width: 600px) { html body .nscc-x { padding-bottom: 20px !important; } html body .nscc-x > .nx-intro { padding-top: 8px !important; } }
+
+/* v115 Workshop + AI factory stack blocks: same 28px top/bottom as the NSCC block */
+html body .hr-ps .ps-pipe { padding-top: 28px !important; padding-bottom: 28px !important; }
+html body .hr-ps .ps-pipe > .ps-sep { margin-top: 10px !important; margin-bottom: 10px !important; }
+@media (max-width: 600px) { html body .hr-ps .ps-pipe { padding-top: 24px !important; padding-bottom: 20px !important; } html body .hr-ps .ps-pipe > .ps-sep { margin-bottom: 6px !important; } }
+
+/* v116 certification ribbon: title row (layout 1 = default) */
+.ribbon > .rb-k { display: flex; justify-content: center; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; margin: 0 16px 14px; font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .18em; text-transform: uppercase; color: var(--ink-4); text-align: center; }
+.rb-k .rk-ic { display: none; }
+.rb-k .rk-v { display: inline-flex; flex-wrap: wrap; justify-content: center; font-weight: 500; color: var(--ink); }
+.rb-k .rk-v i { font-style: normal; } .rb-k .rk-v i + i::before { content: "·"; margin: 0 .6em; color: var(--ink-4); }
+.rb-k .rk-n { color: var(--blue); text-decoration: none; letter-spacing: .12em; } .rb-k .rk-n em { font-style: normal; } .rb-k .rk-n:hover { text-decoration: underline; text-underline-offset: 3px; }
+.rb-k [data-v="nv"] { --vc: #76b900; } .rb-k [data-v="aws"] { --vc: #ff9900; } .rb-k [data-v="k8s"] { --vc: #326ce5; } .rb-k [data-v="rf"] { --vc: #14b8a6; }
+@media (max-width: 600px) { .ribbon > .rb-k { font-size: 9.5px; letter-spacing: .12em; } .rb-k .rk-v { flex-basis: 100%; } }
+
+/* v116 certification ribbon title — glass pill with running gradient border, shimmer, live chips, count-up */
+@property --rk-a { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+html:root .ribbon > .rb-k { position: relative; isolation: isolate; width: fit-content; max-width: calc(100% - 32px); margin: 0 auto 18px; padding: 8px 10px 8px 8px; align-items: center; gap: 8px 12px; border-radius: 999px; background: var(--card); box-shadow: 0 14px 32px -22px rgb(37 99 235 / .55); letter-spacing: .14em; }
+html:root .ribbon > .rb-k::before { content: ""; position: absolute; inset: -1.5px; z-index: -1; border-radius: inherit; padding: 1.5px; background: conic-gradient(from var(--rk-a), #2563eb, #22d3ee, #76b900, #ff9900, #326ce5, #14b8a6, #2563eb); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); animation: rkSpin 6s linear infinite; }
+@keyframes rkSpin { to { --rk-a: 360deg; } }
+html:root .rb-k .rk-ic { order: -3; position: relative; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; color: #fff; background: linear-gradient(135deg, #2563eb, #76b900); }
+html:root .rb-k .rk-ic::after { content: ""; position: absolute; inset: 0; border-radius: 50%; box-shadow: 0 0 0 0 rgb(118 185 0 / .55); animation: rkPing 2.4s ease-out infinite; }
+@keyframes rkPing { to { box-shadow: 0 0 0 10px rgb(118 185 0 / 0); } }
+html:root .rb-k .rk-ic svg { width: 14px; height: 14px; }
+html:root .rb-k .rk-n { order: -2; display: inline-flex; align-items: baseline; gap: 6px; color: var(--ink); text-decoration: none; }
+html:root .rb-k .rk-n em { font-family: var(--font-display); font-size: 22px; font-weight: 800; letter-spacing: -.02em; line-height: 1; background: linear-gradient(90deg, #2563eb, #76b900); -webkit-background-clip: text; background-clip: text; color: transparent; }
+html:root .rb-k .rk-n span::after { content: " verified"; }
+html:root .rb-k .rk-l { order: -1; padding-left: 12px; border-left: 1px solid var(--line-2); background: linear-gradient(100deg, var(--ink-4) 40%, var(--ink) 50%, var(--ink-4) 60%); background-size: 300% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: rkShine 4.5s ease-in-out infinite; }
+@keyframes rkShine { 0% { background-position: 100% 0; } 60%, 100% { background-position: 0 0; } }
+html:root .rb-k .rk-v { gap: 6px; } html:root .rb-k .rk-v i + i::before { content: none; }
+html:root .rb-k .rk-v i { display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px; border-radius: 999px; letter-spacing: .1em; color: var(--ink); border: 1px solid color-mix(in srgb, var(--vc) 35%, transparent); background: color-mix(in srgb, var(--vc) 9%, transparent); transition: transform .25s, box-shadow .25s, background .25s; }
+html:root .rb-k .rk-v i::after { content: ""; order: -1; width: 7px; height: 7px; border-radius: 50%; background: var(--vc); animation: rkLed 4s ease-in-out infinite; }
+html:root .rb-k .rk-v i:nth-child(2)::after { animation-delay: 1s; } html:root .rb-k .rk-v i:nth-child(3)::after { animation-delay: 2s; } html:root .rb-k .rk-v i:nth-child(4)::after { animation-delay: 3s; }
+@keyframes rkLed { 0%, 30%, 100% { box-shadow: 0 0 0 0 transparent; transform: scale(1); } 12% { box-shadow: 0 0 10px 2px var(--vc); transform: scale(1.35); } }
+html:root .rb-k .rk-v i:hover { transform: translateY(-2px); background: color-mix(in srgb, var(--vc) 18%, transparent); box-shadow: 0 8px 18px -10px var(--vc); }
+html:root .rb-k .rk-n:hover em { filter: brightness(1.15); }
+html:root .rb-k .rk-go { order: 9; display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; color: #fff; background: #2563eb; text-decoration: none; letter-spacing: 0; transition: transform .25s, box-shadow .25s; }
+html:root .rb-k .rk-go:hover { transform: translateX(3px); box-shadow: 0 0 0 4px rgb(37 99 235 / .18); }
+.rb-k .rk-go { display: none; } .rb-k .rk-ar { font-weight: inherit; } html:root .rb-k .rk-ar { display: none; }
+html:root .rb-k .rk-n { pointer-events: auto; } html:root .rb-k .rk-n::after { content: none; }
+html:root .rb-k .rk-n { font-size: 10.5px; }
+@media (max-width: 760px) { html:root .rb-k .rk-go { display: none; } html:root .rb-k .rk-ar { display: inline; } html:root .ribbon > .rb-k { border-radius: 20px; padding: 10px 12px; justify-content: center; } html:root .rb-k .rk-l { border-left: 0; padding-left: 0; } html:root .rb-k .rk-v { flex-basis: 100%; justify-content: center; } }
+@media (max-width: 420px) { html:root .rb-k .rk-v i { padding: 4px 8px; font-size: 9px; letter-spacing: .06em; } }
+@media (prefers-reduced-motion: reduce) { html:root .ribbon > .rb-k::before, html:root .rb-k .rk-ic::after, html:root .rb-k .rk-l, html:root .rb-k .rk-v i::after { animation: none; } html:root .rb-k .rk-l { color: var(--ink-4); background: none; } }
+
+/* v117 NVIDIA AI Factory workflow: Design → Build → Validate → Benchmark → Deliver → Operate → Scale */
+.wf-x { flex: 0 0 100%; padding-top: 6px; }
+.wf { position: relative; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; }
+.wf-ln { position: absolute; left: calc(100% / 14); right: calc(100% / 14); top: 22px; height: 2px; border-radius: 2px; background: linear-gradient(90deg, #60a5fa, #22d3ee, #a3e635, #76b900); opacity: .45; }
+.wf-ln i { position: absolute; top: -3px; left: 0; width: 34px; height: 8px; border-radius: 4px; background: #fff; box-shadow: 0 0 12px #22d3ee, 0 0 4px #fff; animation: wfRun 5s linear infinite; }
+@keyframes wfRun { from { left: 0; opacity: 0; } 8% { opacity: 1; } 92% { opacity: 1; } to { left: calc(100% - 34px); opacity: 0; } }
+.wf-st { position: relative; display: grid; justify-items: center; gap: 6px; text-align: center; min-width: 0; }
+.wf-nd { position: relative; z-index: 1; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; color: var(--c); background: #0b1222; box-shadow: 0 0 0 2px var(--c), 0 0 18px -4px var(--c); transition: transform .25s, box-shadow .25s; }
+.wf-nd svg { width: 20px; height: 20px; }
+.wf-st:hover .wf-nd { transform: translateY(-3px) scale(1.06); box-shadow: 0 0 0 2px var(--c), 0 0 26px -2px var(--c); }
+.wf-st b { font: 600 14px var(--font-display); color: #e8eefa; } .wf-st small { font: 500 10px var(--font-mono); letter-spacing: .14em; color: #7d8ba3; }
+.wf-nd { animation: wfLit 7s ease-in-out infinite; animation-delay: calc(var(--k) * 1s); }
+@keyframes wfLit { 0%, 18%, 100% { box-shadow: 0 0 0 2px var(--c), 0 0 18px -4px var(--c); } 8% { box-shadow: 0 0 0 2px var(--c), 0 0 0 7px color-mix(in srgb, var(--c) 22%, transparent), 0 0 30px 0 var(--c); } }
+@media (max-width: 760px) {
+  .wf { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .wf-ln { left: 22px; right: auto; top: 22px; bottom: 22px; width: 2px; height: auto; background: linear-gradient(180deg, #60a5fa, #22d3ee, #a3e635, #76b900); }
+  .wf-ln i { left: -3px !important; width: 8px; height: 30px; animation-name: wfRunV; }
+  @keyframes wfRunV { from { top: 0; opacity: 0; } 8% { opacity: 1; } 92% { opacity: 1; } to { top: calc(100% - 30px); opacity: 0; } }
+  .wf-st { grid-template-columns: 46px minmax(0, 1fr) auto; justify-items: start; align-items: center; text-align: left; column-gap: 14px; }
+  .wf-st small { justify-self: end; }
+}
+@media (prefers-reduced-motion: reduce) { .wf-ln i, .wf-nd { animation: none; } .wf-ln i { display: none; } }
+
+/* v118 workflow: interactive icons */
+.wf-b { all: unset; box-sizing: border-box; display: grid; justify-items: center; gap: 6px; width: 100%; cursor: pointer; border-radius: 14px; padding: 2px 0 6px; -webkit-tap-highlight-color: transparent; }
+.wf-b:focus-visible { outline: 2px solid var(--c); outline-offset: 4px; }
+.wf-b[aria-pressed="true"] .wf-nd { color: #0b1222; background: var(--c); box-shadow: 0 0 0 2px var(--c), 0 0 0 8px color-mix(in srgb, var(--c) 22%, transparent), 0 0 34px 0 var(--c); transform: translateY(-3px) scale(1.08); animation: none; }
+.wf-b[aria-pressed="true"] b { color: var(--c); }
+.wf-b:hover .wf-nd svg, .wf-b[aria-pressed="true"] .wf-nd svg { animation: var(--wfa) .9s ease-in-out; }
+.wf-st[data-s="design"] { --wfa: wfTilt; } .wf-st[data-s="build"] { --wfa: wfWiggle; } .wf-st[data-s="validate"] { --wfa: wfPop; } .wf-st[data-s="benchmark"] { --wfa: wfSweep; }
+.wf-st[data-s="deliver"] { --wfa: wfBounce; } .wf-st[data-s="operate"] { --wfa: wfSpin; } .wf-st[data-s="scale"] { --wfa: wfRise; }
+@keyframes wfTilt { 50% { transform: rotate(45deg) scale(1.1); } }
+@keyframes wfWiggle { 20% { transform: rotate(-18deg); } 40% { transform: rotate(14deg); } 60% { transform: rotate(-8deg); } 80% { transform: rotate(4deg); } }
+@keyframes wfPop { 40% { transform: scale(1.3); } 70% { transform: scale(.92); } }
+@keyframes wfSweep { 0% { transform: rotate(-35deg); } 60% { transform: rotate(25deg); } 100% { transform: none; } }
+@keyframes wfBounce { 30% { transform: translateY(-5px); } 55% { transform: translateY(0); } 75% { transform: translateY(-2px); } }
+@keyframes wfSpin { to { transform: rotate(180deg); } }
+@keyframes wfRise { 40% { transform: translate(3px, -4px); } }
+.wf-dt { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 12px; margin: 18px 0 0; padding: 12px 16px; border-radius: 14px; border: 1px solid color-mix(in srgb, var(--wc, #22d3ee) 35%, transparent); background: color-mix(in srgb, var(--wc, #22d3ee) 8%, #0b1222); transition: border-color .3s, background .3s; }
+.wf-dt .wf-dn { font: 500 11px var(--font-mono); letter-spacing: .14em; color: var(--wc, #22d3ee); }
+.wf-dt b { font: 700 16px var(--font-display); color: #fff; }
+.wf-dt .wf-dd { font-size: 14px; color: #b8c6dd; }
+.wf-dt.is-swap { animation: wfIn .35s ease-out; } @keyframes wfIn { from { opacity: 0; transform: translateY(4px); } }
+@media (max-width: 760px) { .wf-b { grid-template-columns: 46px minmax(0, 1fr) auto; justify-items: start; align-items: center; text-align: left; column-gap: 14px; padding: 2px 6px 2px 0; } .wf-b small { justify-self: end; } .wf-st { display: block; } }
+@media (prefers-reduced-motion: reduce) { .wf-b .wf-nd svg { animation: none !important; } .wf-dt.is-swap { animation: none; } }
+
 /* v119 utility bar above the header, same width as the header row */
 .ubar { position: relative; z-index: 51; background: #081127; color: #a9b8d6; border-bottom: 1px solid rgb(255 255 255 / .07); font-size: 12.5px; }
 .ubar::after { content: ""; position: absolute; inset: auto 0 -1px; height: 1px; background: linear-gradient(90deg, transparent, rgb(96 165 250 / .35), rgb(118 185 0 / .35), transparent); }
@@ -3724,8 +3854,9 @@ html[data-theme="dark"] .pf{ --blue-strong: #93c5fd; --ink-4: #7d8ba3; --nvidia:
                     
                     
                     <div class="hero-term">
-                    <ul class="hero-roles" aria-label="Roles"><li class="hro hs-a" style="--k:0"><span class="hro-ic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" shape-rendering="geometricPrecision" aria-hidden="true"><path d="m12.99 6.74 1.93 3.44"/><path d="M19.14 12a10 10 0 0 1-14.27 0"/><path d="m21 21-2.16-3.84"/><path d="m3 21 8.02-14.26"/><circle cx="12" cy="5" r="2"/></svg></span><span class="hro-tx"><b>Architect by craft</b><small><span class="cw">Design</span><span class="cs" aria-hidden="true"></span><span class="sr-c">, </span><span class="cw">build</span><span class="cs" aria-hidden="true"></span><span class="sr-c">, </span><span class="cw">scale</span></small></span></li><li class="hro hs-l" style="--k:1"><span class="hro-ic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" shape-rendering="geometricPrecision" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><span class="hro-tx"><b>Leader by practice</b><small><span class="cw">Teams</span><span class="cs" aria-hidden="true"></span><span class="sr-c">, </span><span class="cw">vendors</span><span class="cs" aria-hidden="true"></span><span class="sr-c">, </span><span class="cw">delivery</span></small></span></li><li class="hro hs-s" style="--k:2"><span class="hro-ic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" shape-rendering="geometricPrecision" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span><span class="hro-tx"><b>Strategist by clarity</b><small><span class="cw">Capacity</span><span class="cs" aria-hidden="true"></span><span class="sr-c">, </span><span class="cw">cost</span><span class="cs" aria-hidden="true"></span><span class="sr-c">, </span><span class="cw">risk</span></small></span></li><li class="hro hs-m" style="--k:3"><span class="hro-ic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" shape-rendering="geometricPrecision" aria-hidden="true"><path d="M21.42 10.92a1 1 0 0 0-.02-1.84L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.83l8.57 3.91a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg></span><span class="hro-tx"><b>Mentor by choice</b><small><span class="cw">Engineers</span><span class="cs" aria-hidden="true"></span><span class="sr-c">, </span><span class="cw">students</span><span class="cs" aria-hidden="true"></span><span class="sr-c">, </span><span class="cw">academia</span></small></span></li></ul>
+                    <ul class="hero-roles" aria-label="How I work"><li class="hro hs-a" style="--k:0"><span class="hro-ic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" shape-rendering="geometricPrecision" aria-hidden="true"><path d="m12.99 6.74 1.93 3.44"/><path d="M19.14 12a10 10 0 0 1-14.27 0"/><path d="m21 21-2.16-3.84"/><path d="m3 21 8.02-14.26"/><circle cx="12" cy="5" r="2"/></svg></span><span class="hro-tx"><b>Architect by craft</b><small><span class="cw">Design</span><span class="cs" aria-hidden="true"></span><span class="sr-c">, </span><span class="cw">build</span><span class="cs" aria-hidden="true"></span><span class="sr-c">, </span><span class="cw">scale</span></small></span></li><li class="hro hs-l" style="--k:1"><span class="hro-ic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" shape-rendering="geometricPrecision" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><span class="hro-tx"><b>Leader by practice</b><small><span class="cw">Teams</span><span class="cs" aria-hidden="true"></span><span class="sr-c">, </span><span class="cw">vendors</span><span class="cs" aria-hidden="true"></span><span class="sr-c">, </span><span class="cw">delivery</span></small></span></li><li class="hro hs-s" style="--k:2"><span class="hro-ic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" shape-rendering="geometricPrecision" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span><span class="hro-tx"><b>Strategist by clarity</b><small><span class="cw">Capacity</span><span class="cs" aria-hidden="true"></span><span class="sr-c">, </span><span class="cw">cost</span><span class="cs" aria-hidden="true"></span><span class="sr-c">, </span><span class="cw">risk</span></small></span></li><li class="hro hs-m" style="--k:3"><span class="hro-ic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" shape-rendering="geometricPrecision" aria-hidden="true"><path d="M21.42 10.92a1 1 0 0 0-.02-1.84L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.83l8.57 3.91a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg></span><span class="hro-tx"><b>Mentor by choice</b><small><span class="cw">Engineers</span><span class="cs" aria-hidden="true"></span><span class="sr-c">, </span><span class="cw">students</span><span class="cs" aria-hidden="true"></span><span class="sr-c">, </span><span class="cw">academia</span></small></span></li></ul>
                     <div class="hr-rib" aria-label="Career at a glance">
+                        <p class="rib-h"><span>Career at a glance</span><span class="rib-t">Linux → AI factories</span></p>
                         <div><b data-n="24">24</b><small>years</small><span>Linux, AI cloud, HPC</span></div>
                         <div><b data-n="14">14</b><small>years</small><span>AI factories</span></div>
                         <div><b data-n="4">4</b><span>AI factory pillars</span></div>
@@ -3804,7 +3935,7 @@ html[data-theme="dark"] .pf{ --blue-strong: #93c5fd; --ink-4: #7d8ba3; --nvidia:
 })();
 </script>
                     </div>
-                            <div class="ps-pipe" id="ai-factory-pillars"><div class="ws-in" aria-label="Supercomputing workshops"><h3 class="ps-ph">AI / HPC Supercomputing Workshop</h3><p class="blk-h">Delivered AI/HPC, Supercomputing workshops across <span class="blk-gd">six Singapore institutions</span>.</p><ol class="ws-sts"><li class="ws-st" style="--c:#ef7c00;--c2:#003d7c;--k:0"><span class="ws-lg" title="National University of Singapore"><span class="ws-mono" aria-hidden="true">NUS</span><img src="images/uni/nus.png" alt="NUS logo" loading="lazy" onerror="this.remove()"></span><b>NUS</b></li><li class="ws-st" style="--c:#d71920;--c2:#181c62;--k:1"><span class="ws-lg" title="Nanyang Technological University"><span class="ws-mono" aria-hidden="true">NTU</span><img src="images/uni/ntu.png" alt="NTU logo" loading="lazy" onerror="this.remove()"></span><b>NTU</b></li><li class="ws-st" style="--c:#d0103a;--c2:#5b2a86;--k:2"><span class="ws-lg" title="Singapore University of Technology &amp; Design"><span class="ws-mono" aria-hidden="true">SUTD</span><img src="images/uni/sutd.png" alt="SUTD logo" loading="lazy" onerror="this.remove()"></span><b>SUTD</b></li><li class="ws-st" style="--c:#8a704c;--c2:#151c55;--k:3"><span class="ws-lg" title="Singapore Management University"><span class="ws-mono" aria-hidden="true">SMU</span><img src="images/uni/smu.png" alt="SMU logo" loading="lazy" onerror="this.remove()"></span><b>SMU</b></li><li class="ws-st" style="--c:#e2231a;--c2:#1f3c88;--k:4"><span class="ws-lg" title="Singapore Institute of Technology"><span class="ws-mono" aria-hidden="true">SIT</span><img src="images/uni/sit.png" alt="SIT logo" loading="lazy" onerror="this.remove()"></span><b>SIT</b></li><li class="ws-st" style="--c:#e30613;--c2:#00539b;--k:5"><span class="ws-lg" title="Agency for Science, Technology &amp; Research"><span class="ws-mono" aria-hidden="true">A*STAR</span><img src="images/uni/astar.png" alt="A*STAR logo" loading="lazy" onerror="this.remove()"></span><b>A*STAR</b></li></ol></div><span class="ps-sep" aria-hidden="true"></span><h3 class="ps-ph">NVIDIA AI Factory Stack</h3><p class="blk-h blk-hs">Delivered <span class="blk-gd">4.134 EFLOPS (FP16)</span> of AI factory compute on NVIDIA DGX and HGX.</p><span class="ps-end">Bare&#8209;metal compute</span><ol class="ps-sts"><li class="ps-st" style="--c:#60a5fa;--k:0"><span class="ps-nd" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></svg></span><b>AI Compute</b><small>stage 1</small></li><li class="ps-st" style="--c:#22d3ee;--k:1"><span class="ps-nd" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M12 7.5v4M12 11.5 6.5 17M12 11.5l5.5 5.5"/></svg></span><b>AI Networking</b><small>stage 2</small></li><li class="ps-st" style="--c:#a78bfa;--k:2"><span class="ps-nd" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg></span><b>AI Storage</b><small>stage 3</small></li><li class="ps-st" style="--c:#a3e635;--k:3"><span class="ps-nd" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 14l4-4"/><path d="M3.3 17a9 9 0 1 1 17.4 0"/><circle cx="12" cy="14" r="1.5"/></svg></span><b>AI Benchmarking</b><small>stage 4</small></li></ol><span class="ps-end ps-fin">Turnkey AI Systems <i aria-hidden="true">✓</i></span></div>
+                            <div class="ps-pipe" id="ai-factory-pillars"><div class="ws-in" aria-label="Supercomputing workshops"><h3 class="ps-ph">AI / HPC Supercomputing Workshop</h3><p class="blk-h">Delivered AI/HPC, Supercomputing workshops across <span class="blk-gd">six Singapore institutions</span>.</p><ol class="ws-sts"><li class="ws-st" style="--c:#ef7c00;--c2:#003d7c;--k:0"><span class="ws-lg" title="National University of Singapore"><span class="ws-mono" aria-hidden="true">NUS</span><img src="images/uni/nus.png" alt="NUS logo" loading="lazy" onerror="this.remove()"></span><b>NUS</b></li><li class="ws-st" style="--c:#d71920;--c2:#181c62;--k:1"><span class="ws-lg" title="Nanyang Technological University"><span class="ws-mono" aria-hidden="true">NTU</span><img src="images/uni/ntu.png" alt="NTU logo" loading="lazy" onerror="this.remove()"></span><b>NTU</b></li><li class="ws-st" style="--c:#d0103a;--c2:#5b2a86;--k:2"><span class="ws-lg" title="Singapore University of Technology &amp; Design"><span class="ws-mono" aria-hidden="true">SUTD</span><img src="images/uni/sutd.png" alt="SUTD logo" loading="lazy" onerror="this.remove()"></span><b>SUTD</b></li><li class="ws-st" style="--c:#8a704c;--c2:#151c55;--k:3"><span class="ws-lg" title="Singapore Management University"><span class="ws-mono" aria-hidden="true">SMU</span><img src="images/uni/smu.png" alt="SMU logo" loading="lazy" onerror="this.remove()"></span><b>SMU</b></li><li class="ws-st" style="--c:#e2231a;--c2:#1f3c88;--k:4"><span class="ws-lg" title="Singapore Institute of Technology"><span class="ws-mono" aria-hidden="true">SIT</span><img src="images/uni/sit.png" alt="SIT logo" loading="lazy" onerror="this.remove()"></span><b>SIT</b></li><li class="ws-st" style="--c:#e30613;--c2:#00539b;--k:5"><span class="ws-lg" title="Agency for Science, Technology &amp; Research"><span class="ws-mono" aria-hidden="true">A*STAR</span><img src="images/uni/astar.png" alt="A*STAR logo" loading="lazy" onerror="this.remove()"></span><b>A*STAR</b></li></ol></div><span class="ps-sep" aria-hidden="true"></span><h3 class="ps-ph">NVIDIA AI Factory Stack</h3><p class="blk-h blk-hs">Delivered <span class="blk-gd">4.134 EFLOPS (FP16)</span> of AI factory compute on NVIDIA DGX and HGX.</p><span class="ps-end">Bare&#8209;metal compute</span><ol class="ps-sts"><li class="ps-st" style="--c:#60a5fa;--k:0"><span class="ps-nd" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></svg></span><b>AI Compute</b><small>stage 1</small></li><li class="ps-st" style="--c:#22d3ee;--k:1"><span class="ps-nd" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M12 7.5v4M12 11.5 6.5 17M12 11.5l5.5 5.5"/></svg></span><b>AI Networking</b><small>stage 2</small></li><li class="ps-st" style="--c:#a78bfa;--k:2"><span class="ps-nd" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg></span><b>AI Storage</b><small>stage 3</small></li><li class="ps-st" style="--c:#a3e635;--k:3"><span class="ps-nd" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 14l4-4"/><path d="M3.3 17a9 9 0 1 1 17.4 0"/><circle cx="12" cy="14" r="1.5"/></svg></span><b>AI Benchmarking</b><small>stage 4</small></li></ol><span class="ps-end ps-fin">Turnkey AI Systems <i aria-hidden="true">✓</i></span><span class="ps-sep" aria-hidden="true"></span><h3 class="ps-ph">NVIDIA AI Factory Workflow</h3><div class="wf-x"><ol class="wf" aria-label="NVIDIA AI Factory workflow: Design, Build, Validate, Benchmark, Deliver, Operate, Scale"><span class="wf-ln" aria-hidden="true"><i></i></span><li class="wf-st" data-s="design" style="--c:#60a5fa;--k:0"><button type="button" class="wf-b" aria-pressed="false" aria-controls="wf-dt" data-d="Architecture, power, cooling and network topology sized to the AI workload."><span class="wf-nd" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l7-7-7-7-7 7z"/><path d="M12 5v14M5 12h14"/></svg></span><b>Design</b><small>01</small></button></li><li class="wf-st" data-s="build" style="--c:#38bdf8;--k:1"><button type="button" class="wf-b" aria-pressed="false" aria-controls="wf-dt" data-d="Rack, cable and bring up DGX and HGX nodes, InfiniBand fabric and storage."><span class="wf-nd" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg></span><b>Build</b><small>02</small></button></li><li class="wf-st" data-s="validate" style="--c:#22d3ee;--k:2"><button type="button" class="wf-b" aria-pressed="false" aria-controls="wf-dt" data-d="Burn-in, fabric and NCCL health checks before anything goes live."><span class="wf-nd" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></svg></span><b>Validate</b><small>03</small></button></li><li class="wf-st" data-s="benchmark" style="--c:#2dd4bf;--k:3"><button type="button" class="wf-b" aria-pressed="false" aria-controls="wf-dt" data-d="MLPerf, HPL and NCCL runs that prove the cluster performs as designed."><span class="wf-nd" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19a8 8 0 1 1 16 0"/><path d="M12 19l4-6"/></svg></span><b>Benchmark</b><small>04</small></button></li><li class="wf-st" data-s="deliver" style="--c:#a3e635;--k:4"><button type="button" class="wf-b" aria-pressed="false" aria-controls="wf-dt" data-d="Hand over turnkey AI systems with acceptance results and runbooks."><span class="wf-nd" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l9-4 9 4-9 4z"/><path d="M3 7v10l9 4 9-4V7"/><path d="M12 11v10"/></svg></span><b>Deliver</b><small>05</small></button></li><li class="wf-st" data-s="operate" style="--c:#84cc16;--k:5"><button type="button" class="wf-b" aria-pressed="false" aria-controls="wf-dt" data-d="Slurm and Kubernetes scheduling, monitoring and incident response."><span class="wf-nd" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg></span><b>Operate</b><small>06</small></button></li><li class="wf-st" data-s="scale" style="--c:#76b900;--k:6"><button type="button" class="wf-b" aria-pressed="false" aria-controls="wf-dt" data-d="Grow capacity, pods and fabric as demand for AI compute grows."><span class="wf-nd" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16"/><path d="M6 16l4-4 3 3 5-6"/><path d="M14 9h4v4"/></svg></span><b>Scale</b><small>07</small></button></li></ol><p class="wf-dt" id="wf-dt" aria-live="polite"><span class="wf-dn">01</span><b>Design</b><span class="wf-dd">Architecture, power, cooling and network topology sized to the AI workload.</span></p></div></div>
                         </section>
                         
                         <div class="hero-actions">
@@ -3849,6 +3980,7 @@ html[data-theme="dark"] .pf{ --blue-strong: #93c5fd; --ink-4: #7d8ba3; --nvidia:
 
     <!-- Badge ribbon -->
     <div class="ribbon" aria-label="Certification badges">
+        <p class="rb-k"><span class="rk-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="rk-l">Certified across</span><b class="rk-v"><i data-v="nv">NVIDIA</i><i data-v="aws">AWS</i><i data-v="k8s">Kubernetes</i><i data-v="rf">Rafay</i></b><a class="rk-n" href="#credentials"><em data-to="19">19</em> <span>badges</span> <b class="rk-ar" aria-hidden="true">→</b></a><a class="rk-go" href="#credentials" aria-label="See all 19 badges in Certifications">→</a></p>
         <div class="marquee">
             <div class="marquee-track" id="badge-track">
                 <a href="#credentials" title="NVIDIA-Certified Professional: AI Rack and Interconnect"><img src="badges/nvidia-ncp-ari.png" alt="NVIDIA-Certified Professional: AI Rack and Interconnect" width="76" height="76" /></a>
@@ -5201,6 +5333,33 @@ const els=[document.querySelector('.hr-rib'),...document.querySelectorAll('.hs-p
     history.replaceState(null, '', a.getAttribute('href'));
     li.querySelector('summary')?.focus({ preventScroll: true });
   });
+})();
+</script>
+<script>
+/* certification ribbon: count the badges up when the strip comes into view */
+(() => {
+  const n = document.querySelector('.rb-k .rk-n em[data-to]'); if (!n || !('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const to = +n.dataset.to; n.textContent = '0';
+  const io = new IntersectionObserver((es) => { if (!es[0].isIntersecting) return; io.disconnect(); const t0 = performance.now();
+    const tk = (t) => { const k = Math.min(1, (t - t0) / 1100); n.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(tk); }; requestAnimationFrame(tk); }, { threshold: .6 });
+  io.observe(n);
+})();
+</script>
+<script>
+/* v118 workflow: click, tap or arrow-key through the steps; auto-plays until the visitor interacts */
+(() => {
+  const ol = document.querySelector('.wf'), dt = document.getElementById('wf-dt'); if (!ol || !dt) return;
+  const bs = [...ol.querySelectorAll('.wf-b')]; let cur = 0, auto = null, user = false;
+  const show = (i, focus) => { cur = (i + bs.length) % bs.length; bs.forEach((b, j) => b.setAttribute('aria-pressed', j === cur)); const b = bs[cur], c = getComputedStyle(b.closest('.wf-st')).getPropertyValue('--c');
+    dt.style.setProperty('--wc', c); dt.innerHTML = `<span class="wf-dn">${b.querySelector('small').textContent}</span><b>${b.querySelector('b').textContent}</b><span class="wf-dd">${b.dataset.d}</span>`;
+    dt.classList.remove('is-swap'); void dt.offsetWidth; dt.classList.add('is-swap'); if (focus) b.focus(); };
+  const stop = () => { user = true; clearInterval(auto); };
+  bs.forEach((b, i) => { b.addEventListener('click', () => { stop(); show(i); }); b.addEventListener('mouseenter', () => { if (matchMedia('(hover: hover)').matches) { stop(); show(i); } });
+    b.addEventListener('keydown', (e) => { const k = e.key; if (['ArrowRight','ArrowDown'].includes(k)) { e.preventDefault(); stop(); show(cur + 1, true); } if (['ArrowLeft','ArrowUp'].includes(k)) { e.preventDefault(); stop(); show(cur - 1, true); } if (k === 'Home') { e.preventDefault(); stop(); show(0, true); } if (k === 'End') { e.preventDefault(); stop(); show(bs.length - 1, true); } }); });
+  show(0);
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+    new IntersectionObserver((es) => { if (user) return; clearInterval(auto); if (es[0].isIntersecting) auto = setInterval(() => show(cur + 1), 2600); }, { threshold: .5 }).observe(ol);
+  }
 })();
 </script>
 <script>/* v119 utility bar */(() => { const c = document.querySelector('[data-ub-clock]'); const t = () => { try { c.textContent = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'Asia/Singapore' }).format(new Date()); } catch (e) {} }; if (c) { t(); setInterval(t, 30000); }
