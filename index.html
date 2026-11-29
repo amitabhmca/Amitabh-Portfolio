@@ -3947,6 +3947,12 @@ html[data-theme="dark"] .rec-x:is([data-l="21"], [data-l="22"]) .rec-ear { backg
 @media (max-width: 640px) { .rec-x:is([data-l="21"], [data-l="22"]) .rec-rib { right: 12px; } }
 .rec-x:is([data-l="21"], [data-l="22"]) .rec-mh { padding-right: 44px; }
 @media (prefers-reduced-motion: reduce) { .rec-x:is([data-l="21"], [data-l="22"]) .rec-txt mark { animation: none !important; background-size: 100% .42em; } .rec-x:is([data-l="21"], [data-l="22"]) .rec-who b { animation: none !important; background-size: 100% 2px; } }
+
+/* v136 recommendations: previous / next buttons and page dots (restored) */
+.rec-nav button { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); background: var(--rc); color: var(--ink); cursor: pointer; transition: border-color .2s, transform .2s; } .rec-nav button:hover { border-color: var(--blue); transform: scale(1.06); } .rec-nav svg { width: 18px; height: 18px; }
+.rec-dots { display: flex; gap: 6px; } .rec-dots i { width: 7px; height: 7px; border-radius: 99px; background: var(--line); transition: width .3s, background .3s; } .rec-dots i.on { width: 22px; background: linear-gradient(90deg, #2563eb, #76b900); }
+@media (max-width: 640px) { .rec-pull { font-size: 16px; } }
+.rec-more { align-items: center; gap: 8px; padding: 11px 20px; border-radius: 999px; border: 1px solid var(--line); background: var(--rc); color: var(--ink); font: 600 14px var(--font-body); cursor: pointer; } .rec-more:hover { border-color: var(--blue); }
 </style>
 <script>document.documentElement.classList.add("js-brand");</script>
 </head>
