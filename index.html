@@ -3953,6 +3953,23 @@ html[data-theme="dark"] .rec-x:is([data-l="21"], [data-l="22"]) .rec-ear { backg
 .rec-dots { display: flex; gap: 6px; } .rec-dots i { width: 7px; height: 7px; border-radius: 99px; background: var(--line); transition: width .3s, background .3s; } .rec-dots i.on { width: 22px; background: linear-gradient(90deg, #2563eb, #76b900); }
 @media (max-width: 640px) { .rec-pull { font-size: 16px; } }
 .rec-more { align-items: center; gap: 8px; padding: 11px 20px; border-radius: 999px; border: 1px solid var(--line); background: var(--rc); color: var(--ink); font: 600 14px var(--font-body); cursor: pointer; } .rec-more:hover { border-color: var(--blue); }
+
+/* v138 hero: one stacked panel with a live gradient border and neon seams */
+html body .hero .hero-grid > .rise:first-child > .hero-term { margin-top: 0 !important; } html body .hero .hero-term > .sg-x, html body .hero .hero-term > .hr-ps { margin-top: 0 !important; }
+html body .hero .hero-id { border-radius: 22px 22px 0 0 !important; }
+html body .hero .hr-rib, html body .hero .sg-x { border-radius: 0 !important; }
+html body .hero .hr-ps { border-radius: 0 0 22px 22px !important; }
+html body .hero .hr-rib, html body .hero .sg-x, html body .hero .hr-ps { position: relative; }
+html body .hero .hr-rib::after, html body .hero .sg-x::after, html body .hero .hr-ps::after { content: ""; position: absolute; left: 24px; right: 24px; top: 0; height: 1px; z-index: 3; pointer-events: none; background: linear-gradient(90deg, transparent, rgb(96 165 250 / .55), rgb(163 230 53 / .55), transparent); }
+@property --hb { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+html body .hero .hero-grid > .rise:first-child { position: relative; isolation: isolate; }
+html body .hero .hero-grid > .rise:first-child::before { content: ""; position: absolute; inset: -2px; top: calc(var(--hk, 0px) - 2px); z-index: 2; pointer-events: none; border-radius: 24px; padding: 2px; background: conic-gradient(from var(--hb), #1d4ed8, #22d3ee, #a3e635, #76b900, #1d4ed8 60%, rgb(37 99 235 / .25) 75%, #1d4ed8); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; animation: hgSpin 7s linear infinite; }
+html body .hero .hero-grid > .rise:first-child::after { content: ""; position: absolute; inset: 6px; top: calc(var(--hk, 0px) + 6px); z-index: -1; pointer-events: none; border-radius: 26px; background: conic-gradient(from var(--hb), #2563eb, #22d3ee, #a3e635, #2563eb); filter: blur(22px); opacity: .35; animation: hgSpin 7s linear infinite; }
+@keyframes hgSpin { to { --hb: 360deg; } }
+html body .hero :is(.hr-rib, .sg-x, .hr-ps)::after { left: 0 !important; right: 0 !important; height: 2px !important; background: linear-gradient(90deg, transparent, #93c5fd 40%, #fff 50%, #bef264 60%, transparent) -40% 0 / 40% 100% no-repeat, linear-gradient(90deg, transparent, rgb(96 165 250 / .5), rgb(163 230 53 / .5), transparent) !important; filter: drop-shadow(0 0 6px rgb(147 197 253 / .8)); animation: hgSeam 4.5s cubic-bezier(.5,0,.5,1) infinite; }
+html body .hero .sg-x::after { animation-delay: 1.5s; } html body .hero .hr-ps::after { animation-delay: 3s; }
+@keyframes hgSeam { to { background-position: 140% 0, 0 0; } }
+@media (prefers-reduced-motion: reduce) { html body .hero .hero-grid > .rise:first-child::before, html body .hero .hero-grid > .rise:first-child::after, html body .hero :is(.hr-rib, .sg-x, .hr-ps)::after { animation: none !important; } }
 </style>
 <script>document.documentElement.classList.add("js-brand");</script>
 </head>
@@ -5595,5 +5612,7 @@ const els=[document.querySelector('.hr-rib'),...document.querySelectorAll('.hs-p
    calib(); play(); };
  x.addEventListener('rec:layout', apply); apply();
 })();</script>
+<script>/* v138 hero panel top offset (below the kicker) for the live border */
+(() => { const w = document.querySelector('.hero .hero-grid > .rise:first-child'), id = w && w.querySelector('.hero-id'); if (!id) return; const f = () => { let y = 0, e = id; while (e && e !== w) { y += e.offsetTop; e = e.offsetParent; } if (e !== w) y = id.getBoundingClientRect().top - w.getBoundingClientRect().top; w.style.setProperty('--hk', y + 'px'); }; f(); addEventListener('resize', () => requestAnimationFrame(f)); if (document.fonts) document.fonts.ready.then(f); if ('ResizeObserver' in window) new ResizeObserver(f).observe(w); })();</script>
 </body>
 </html>
