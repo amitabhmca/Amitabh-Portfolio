@@ -3992,7 +3992,7 @@ html body .nav-cta.is-chip.pc-talk .pc-av { width: 36px; height: 36px; padding: 
 html body .nav-cta.is-chip.pc-talk .pc-av img { border-radius: 50%; }
 html body .nav-cta.is-chip.pc-talk .pc-av > i { right: -1px; bottom: -1px; width: 11px; height: 11px; box-shadow: 0 0 0 0 rgb(34 197 94 / .55); animation: pcPing 2s infinite; }
 html body .cta-wrap .nav-cta.is-chip.pc-talk:hover .pc-av, html body .cta-wrap.is-open .nav-cta.is-chip.pc-talk .pc-av { transform: scale(1.06); }
-@media (max-width: 1299px) { html body .nav-cta.is-chip.pc-talk .pc-alt span { display: none; } html body .nav-cta.is-chip.pc-talk .pc-alt::after { content: attr(data-short); } }
+/* v161 label stays "Let’s talk" */
 @media (prefers-reduced-motion: reduce) { html body .nav-cta.is-chip.pc-talk::before, html body .nav-cta.is-chip.pc-talk .pc-av, html body .nav-cta.is-chip.pc-talk .pc-av > i { animation: none !important; } }
 
 /* v143 editorial serif statements with live-border key phrases */
@@ -4087,6 +4087,29 @@ html body #journey .s6-more .s6-trv { grid-column: 1 / -1; }
 html body #journey .s6-more .s6-trv::before { content: ""; }
 @media (max-width: 600px) { html body #journey .s6-tr { margin: 6px 0 0; white-space: normal; max-width: 100%; } html body #journey .s6-co { display: flex; flex-wrap: wrap; align-items: center; } }
 @media (prefers-reduced-motion: reduce) { html body #journey .s6-tr::after { animation: none; } }
+
+/* v159 keep the Mercantila company name on one line */
+html body #xp-mercantila .s6-more > p:not(.s6-sp) { white-space: nowrap; }
+@media (min-width: 901px) { html body #xp-mercantila .s6-more > p:not(.s6-sp) { grid-column: 2 / span 2; } }
+@media (max-width: 900px) { html body #xp-mercantila .s6-more { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 400px) { html body #xp-mercantila .s6-more > p:not(.s6-sp) { font-size: 12.5px; } }
+@media (max-width: 340px) { html body #xp-mercantila .s6-more > p:not(.s6-sp) { font-size: 11.5px; } }
+
+/* v160 all experience cards: full live border, breathing glow, sweep, logo ring */
+@keyframes xpGlowP { 0%,100% { box-shadow: 0 18px 36px -30px color-mix(in srgb, var(--p) 60%, transparent), 0 0 0 0 transparent; } 50% { box-shadow: 0 22px 44px -26px color-mix(in srgb, var(--p) 80%, transparent), 0 0 22px -8px color-mix(in srgb, var(--p) 50%, transparent); } }
+@keyframes xpSweepAll { 0%, 70% { transform: translateX(-120%); } 100% { transform: translateX(120%); } }
+html body #journey .s6-c > .s6-ring { opacity: 1; padding: 2px; animation-duration: 5s; background: conic-gradient(from var(--s6a), color-mix(in srgb, var(--p) 30%, transparent) 0 25%, var(--p) 55%, color-mix(in srgb, var(--p) 40%, #fff) 70%, var(--p) 82%, color-mix(in srgb, var(--p) 30%, transparent) 96%); }
+html body #journey .s6-i:first-child .s6-ring { animation-duration: 2.6s; padding: 2px; }
+html body #journey .s6-i .s6-c { animation: xpGlowP 4.5s ease-in-out infinite; }
+html body #journey .s6-i:first-child .s6-c { animation: xpGlow 3.6s ease-in-out infinite; }
+html body #journey .s6-i:nth-child(2n) .s6-c { animation-delay: -1.5s; } html body #journey .s6-i:nth-child(3n) .s6-c { animation-delay: -3s; }
+html body #journey .s6-i:nth-child(2n) .s6-ring { animation-delay: -1.7s; } html body #journey .s6-i:nth-child(3n) .s6-ring { animation-delay: -3.4s; }
+html body #journey .s6-i:not(:first-child) .s6-c::after { content: ""; position: absolute; inset: 0; width: auto; left: 0; top: 0; bottom: 0; pointer-events: none; background: linear-gradient(110deg, transparent 38%, color-mix(in srgb, var(--p) 14%, transparent) 50%, transparent 62%); transform: translateX(-120%); animation: xpSweepAll 7s ease-in-out infinite; }
+html body #journey .s6-i:nth-child(3n) .s6-c::after { animation-delay: 1.4s; } html body #journey .s6-i:nth-child(3n+1) .s6-c::after { animation-delay: 3.2s; }
+html body #journey .s6-i:not(:first-child):hover .s6-c::after, html body #journey .s6-i:not(:first-child) .s6-c[open]::after { transform: translateX(-120%); }
+html body #journey .s6-lg { position: relative; isolation: isolate; }
+html body #journey .s6-lg::after { content: ""; position: absolute; inset: -1px; border-radius: inherit; padding: 1.5px; pointer-events: none; background: conic-gradient(from var(--bxa), transparent 0 55%, var(--p) 72%, color-mix(in srgb, var(--p) 40%, #fff) 84%, transparent 96%); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; animation: bxSpin 6s linear infinite; }
+@media (prefers-reduced-motion: reduce) { html body #journey .s6-i .s6-c, html body #journey .s6-i .s6-c::after, html body #journey .s6-lg::after { animation: none !important; } }
 </style>
 <script>document.documentElement.classList.add("js-brand");</script>
 </head>
