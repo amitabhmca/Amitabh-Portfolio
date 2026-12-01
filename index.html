@@ -4057,6 +4057,27 @@ html body .hr-ps .blk-lb.ws-m { display: none !important; }
   html body .hr-ps .blk-lb.ws-d { display: none !important; }
   html body .hr-ps .blk-lb.ws-m { display: inline-block !important; }
 }
+
+/* v157 04 Experience: live borders and glow */
+@keyframes xpGlow { 0%,100% { box-shadow: 0 22px 44px -30px rgb(118 185 0 / .7), 0 0 0 0 rgb(118 185 0 / 0); } 50% { box-shadow: 0 26px 52px -26px rgb(118 185 0 / .9), 0 0 26px -6px rgb(118 185 0 / .45); } }
+html body #journey .s6-c > .s6-ring { opacity: .55; padding: 1.5px; background: conic-gradient(from var(--s6a), color-mix(in srgb, var(--p) 18%, transparent) 0 35%, var(--p) 62%, color-mix(in srgb, var(--p) 45%, #fff) 78%, color-mix(in srgb, var(--p) 18%, transparent) 95%); }
+html body #journey .s6-i.is-on .s6-ring, html body #journey .s6-i:hover .s6-ring, html body #journey .s6-c[open] > .s6-ring { opacity: 1; }
+html body #journey .s6-c[open] { box-shadow: 0 24px 46px -28px color-mix(in srgb, var(--p) 70%, transparent); }
+html body #journey .s6-i:first-child .s6-c { animation: xpGlow 3.6s ease-in-out infinite; }
+html body #journey .s6-i:first-child .s6-ring { opacity: 1; animation-duration: 2.6s; padding: 2px; }
+html body #journey .s6-dur { background: color-mix(in srgb, var(--p) 14%, transparent); color: var(--ink); border: 1px solid color-mix(in srgb, var(--p) 45%, transparent); }
+html body #journey .s6-i:hover .s6-dur { color: #fff; background: var(--p); border-color: var(--p); }
+html body #journey .s6-i:first-child .s6-dur::before { content: ""; display: inline-block; width: 7px; height: 7px; margin-right: 6px; border-radius: 50%; background: #76b900; vertical-align: 1px; animation: tl-pulse 1.8s ease-in-out infinite; }
+html body #journey .s6-n { border-color: var(--p); box-shadow: 0 0 0 4px var(--bg, transparent), 0 0 10px -2px color-mix(in srgb, var(--p) 70%, transparent); }
+html body #journey .s6-i:hover .s6-lg { box-shadow: 0 0 0 2px color-mix(in srgb, var(--p) 55%, transparent), 0 10px 22px -12px var(--p); }
+html body #journey .s6-c summary b { background: linear-gradient(90deg, currentColor, currentColor); -webkit-background-clip: text; background-clip: text; }
+html body #journey .s6-i:hover .s6-c summary b { color: var(--p); }
+html body #journey .f6-b.on::after, html body #journey .cx-mq::after { content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1.5px; pointer-events: none; background: conic-gradient(from var(--bxa), transparent 0 50%, #60a5fa 66%, #22d3ee 78%, #a3e635 90%, transparent); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; animation: bxSpin 5s linear infinite; }
+html body #journey .cx-mq { position: relative; }
+html body #journey .f6-b { transition: transform .2s, border-color .2s, box-shadow .2s, background .2s, color .2s; }
+html body #journey .f6-b:not(.on):hover { box-shadow: 0 0 0 1px var(--blue-line), 0 8px 18px -10px rgb(37 99 235 / .5); }
+html body #journey .s6-fill { box-shadow: 0 0 14px rgb(118 185 0 / .55), 0 0 28px rgb(37 99 235 / .25); }
+@media (prefers-reduced-motion: reduce) { html body #journey .s6-i:first-child .s6-c, html body #journey .s6-i:first-child .s6-dur::before, html body #journey .f6-b.on::after, html body #journey .cx-mq::after { animation: none; } }
 </style>
 <script>document.documentElement.classList.add("js-brand");</script>
 </head>
