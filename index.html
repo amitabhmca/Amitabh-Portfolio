@@ -4166,6 +4166,38 @@ html[data-theme="dark"] body #journey .s6-l > .s6-i:nth-child(8) .s6-co { --bc: 
 html[data-theme="dark"] body #journey .s6-l > .s6-i:nth-child(9) .s6-co { --bc: #e5e7eb; }
 html[data-theme="dark"] body #journey .s6-l > .s6-i:nth-child(10) .s6-co { --bc: #7fc0e0; }
 html[data-theme="dark"] body #journey .s6-l > .s6-i:nth-child(11) .s6-co { --bc: #7cc0ee; }
+/* v165 utility bar makeover: glass strip, live aurora hairline, clock pill, round glowing icon chips */
+.ubar { background: radial-gradient(120% 220% at 0% 0%, rgb(37 99 235 / .22), transparent 55%), radial-gradient(90% 200% at 100% 0%, rgb(118 185 0 / .16), transparent 55%), #070f22; border-bottom: 0; font-size: 12.5px; overflow: hidden; }
+.ubar::before { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(90deg, rgb(255 255 255 / .025) 0 1px, transparent 1px 22px); -webkit-mask: linear-gradient(90deg, #000, transparent 45%, transparent 55%, #000); mask: linear-gradient(90deg, #000, transparent 45%, transparent 55%, #000); pointer-events: none; }
+.ubar::after { height: 2px; inset: auto 0 0; background: linear-gradient(90deg, transparent, #3b82f6, #22d3ee, #76b900, #3b82f6, transparent); background-size: 200% 100%; opacity: .85; animation: ub65flow 7s linear infinite; }
+@keyframes ub65flow { to { background-position: -200% 0; } }
+.ubar-in { min-height: 40px; position: relative; z-index: 1; }
+.ub-loc { gap: 8px; padding: 4px 12px 4px 8px; border-radius: 999px; background: rgb(255 255 255 / .05); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .09); color: #dbe5f7; font-weight: 500; position: relative; }
+.ub-loc svg { width: 15px; height: 15px; color: #7dd3fc; filter: drop-shadow(0 0 5px rgb(56 189 248 / .6)); }
+.ub-loc b { padding: 1px 7px; border-radius: 6px; background: rgb(8 17 39 / .8); box-shadow: inset 0 0 0 1px rgb(125 211 252 / .28); color: #e6f6ff; font-family: var(--font-mono, ui-monospace, monospace); font-size: 12px; letter-spacing: .02em; }
+.ub-loc small { color: #7f93b5; }
+.ub-loc::after { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 0 0 rgb(34 197 94 / .6); animation: ub-pulse 2s infinite; margin-left: 2px; }
+.ub-r { gap: 8px; }
+.ub-r a, .ub-share { padding: 0; border-radius: 50%; position: relative; background: transparent; transition: transform .25s cubic-bezier(.34, 1.56, .64, 1); }
+.ub-r a:hover, .ub-share:hover, .ub-r a:focus-visible, .ub-share:focus-visible { background: transparent; transform: translateY(-2px) scale(1.08); }
+.ub-r .ub-ic { width: 26px; height: 26px; border-radius: 50%; box-shadow: 0 0 0 1px rgb(255 255 255 / .16), 0 4px 12px -4px rgb(0 0 0 / .6); transition: box-shadow .25s; }
+.ub-r a:hover .ub-ic, .ub-share:hover .ub-ic, .ub-r a:focus-visible .ub-ic, .ub-share:focus-visible .ub-ic { box-shadow: 0 0 0 2px rgb(125 211 252 / .75), 0 0 16px rgb(56 189 248 / .55); }
+.ub-r .ub-ic img { width: 66%; }
+.ub-r a:focus-visible, .ub-share:focus-visible { outline: 2px solid #7dd3fc; outline-offset: 2px; }
+.ub-r a:has(.ub-t) { padding: 0 10px 0 0; border-radius: 999px; background: rgb(255 255 255 / .05); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .09); }
+@media (max-width: 900px) { .ub-r a:has(.ub-t) { padding: 0 8px 0 0; } }
+@media (max-width: 400px) { .ub-r a:has(.ub-t) { padding: 0; background: none; box-shadow: none; } .ub-r { gap: 6px; } .ub-loc { padding: 3px 9px 3px 6px; } .ub-loc small { display: none; } }
+@media (max-width: 340px) { .ub-loc::after { display: none; } .ub-r .ub-ic { width: 24px; height: 24px; } }
+@media (prefers-reduced-motion: reduce) { .ubar::after, .ub-loc::after { animation: none; } .ub-r a, .ub-share { transition: none; } }
+/* v166 utility bar: brand gradient (layout 6) */
+.ubar { background: linear-gradient(100deg, #1d4ed8, #0ea5e9 60%, #5aa300); }
+.ubar::before { display: none; }
+.ubar::after { opacity: .35; }
+.ubar .ub-loc { background: rgb(255 255 255 / .16); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .3); color: #fff; }
+.ubar .ub-loc svg { color: #fff; filter: none; }
+.ubar .ub-loc b { background: rgb(7 20 50 / .55); box-shadow: none; color: #fff; }
+.ubar .ub-loc small { color: rgb(255 255 255 / .8); }
+.ubar .ub-r .ub-ic { box-shadow: 0 0 0 2px rgb(255 255 255 / .55), 0 4px 10px -4px rgb(0 0 0 / .5); }
 </style>
 <script>document.documentElement.classList.add("js-brand");</script>
 </head>
